@@ -7,13 +7,16 @@
 // open keeps the copy it started with. None of this touches the player's
 // progress (that is in localStorage).
 const APP = 'mees-restaurant';
-const VERSION = 'dec25d72aa';
+const VERSION = 'b962a37e9b';
 const FILES = {
-  "app.webmanifest": "b74c8e8b672351ed975d69da7e8bd87dd14d0c30c70a1b315bea500d68403b24",
-  "icons/180.png": "8bcd433fecbc456582c137f97a5d30b188fc2c879c7780faa57029f63472e329",
-  "icons/192.png": "b1d905d9284906093f2dfbd7d92b1b5cd5884f95f719973fe45c16a8f7c92a7e",
-  "icons/512.png": "1f666d7679b45149ce7ba1622764980ed053dee4664c960e53c538a45752b5dc",
-  "index.html": "544edd58435698fd57a38e8301987e2c0621ae7c7b43a182cb2dbed332f35396",
+  "app.webmanifest": "2ba66a7d74f6b00302ba651c64e1ebfe55917741dc267601c82d855d9f9e5dbb",
+  "icons/cat-180.png": "6a4d2e7965ddedafd63857373bbd32b2bf8449ab6acaf4e42c8d576297e1d7df",
+  "icons/cat-192.png": "91121d9dab9a333b2c57fb8c1facd7d6f3538bbe40709255e178aa8384d5bff3",
+  "icons/cat-32.png": "086639b8e74bc21526664508691ac01887334f8f01bf3eccb60d209e0a068781",
+  "icons/cat-512.png": "5efdb20b90de09b5442828a87704a976b098699469805273d6bdee4de570ef87",
+  "icons/cat-maskable-192.png": "c8b017498137965e6e53d1c647301232dbc48be969db88a95bf911999c4dab79",
+  "icons/cat-maskable-512.png": "0d79d029e92bd24e1465b2bdb3a901d2ae8dbd517ed9253ee050aa77687f78a3",
+  "index.html": "56dffef7712711a98a5f311fae060578de73f9b30b0167a36988a741a5c6dd64",
   "lib/THREE-LICENSE": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
   "lib/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
   "lib/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
