@@ -1,0 +1,95 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #fde8f0; font-family: "Trebuchet MS", sans-serif; color: #4a2340; }
+#game { position: fixed; inset: 0; }
+#game canvas { display: block; }
+#hud { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+#hud .title { flex: 1; text-align: center; font-size: 28px; font-weight: bold; color: #d93a7f; text-shadow: 0 2px 0 #fff, 0 0 12px #fff; }
+.pill { background: rgba(255,255,255,0.92); border: 3px solid #4a2340; border-radius: 18px; padding: 6px 14px; font-size: 22px; display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.button { cursor: pointer; font-family: inherit; color: #d93a7f; }
+.button:hover { background: #fff; transform: scale(1.05); }
+.coin { width: 22px; height: 22px; border-radius: 50%; background: #ffc93c; border: 3px solid #4a2340; box-sizing: border-box; display: inline-block; }
+#help { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.9); border-radius: 14px; padding: 6px 16px; font-size: 15px; font-weight: bold; color: #d93a7f; white-space: nowrap; pointer-events: none; }
+#paused, #cant-start { position: fixed; inset: 0; background: rgba(74,35,64,0.35); display: flex; align-items: center; justify-content: center; }
+#paused[hidden], #cant-start[hidden] { display: none; }
+.card { background: #fff7ea; border: 3px solid #4a2340; border-radius: 24px; padding: 18px 40px; text-align: center; }
+.card h2 { color: #d93a7f; font-size: 36px; margin: 6px 0; }
+
+/* ---------- build mode ---------- */
+#build-button.on { background: #ffe066; }
+#build-panel { position: fixed; left: 12px; right: 12px; bottom: 12px; background: rgba(255,247,234,0.96); border: 3px solid #4a2340; border-radius: 20px; padding: 8px 10px 6px; }
+#build-panel[hidden], #hold-bar[hidden], #help[hidden], #hold-bar .sell[hidden] { display: none; }
+#build-panel .tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+#build-panel .tabs button { font: bold 16px "Trebuchet MS", sans-serif; color: #4a2340; background: #ffe3ef; border: 2px solid #4a2340; border-radius: 12px; padding: 4px 14px; cursor: pointer; }
+#build-panel .tabs button.on { background: #ff8fbd; color: #fff; }
+#build-panel .shelf { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; }
+#build-panel .item { flex: 0 0 96px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; border: 2px solid #e7c3d4; border-radius: 14px; padding: 6px 4px; cursor: pointer; font-family: inherit; color: #4a2340; }
+#build-panel .item:hover { border-color: #d93a7f; transform: translateY(-2px); }
+#build-panel .item.selected { border-color: #d93a7f; background: #ffe3ef; box-shadow: 0 0 0 2px #ff8fbd; }
+#build-panel .item.poor { opacity: 0.45; }
+#build-panel .icon { font-size: 30px; width: 44px; height: 44px; line-height: 44px; border-radius: 10px; text-align: center; }
+#build-panel .name { font-size: 13px; font-weight: bold; text-transform: capitalize; text-align: center; }
+#build-panel .price { font-size: 13px; color: #b0607f; }
+#build-panel .tip { font-size: 13px; color: #b0607f; text-align: center; }
+#hold-bar { position: fixed; left: 50%; bottom: 196px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.95); border: 3px solid #4a2340; border-radius: 16px; padding: 6px 10px; white-space: nowrap; }
+#hold-bar .what { font-weight: bold; color: #d93a7f; font-size: 17px; margin-right: 4px; }
+#hold-bar button { font: bold 15px "Trebuchet MS", sans-serif; color: #4a2340; background: #ffe3ef; border: 2px solid #4a2340; border-radius: 10px; padding: 4px 10px; cursor: pointer; }
+#hold-bar .sell { background: #fff2b3; }
+
+
+
+#remove-button.on { background: #ffd0d0; box-shadow: 0 0 0 3px #e0484f; }
+#remove-tip { white-space: nowrap; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #fff; border: 3px solid #e0484f; border-radius: 16px; padding: 8px 14px; font-weight: bold; color: #4a2340; font-size: 17px; }
+#remove-tip[hidden] { display: none; }
+#remove-tip button { margin-left: 8px; font: bold 15px inherit; padding: 4px 12px; border-radius: 10px; border: 2px solid #4a2340; background: #ff8fbd; color: #fff; cursor: pointer; }
+body.removing canvas { cursor: crosshair; }
+
+/* ---------- 🚪 Go: other places ---------- */
+#go-panel { position: fixed; inset: 0; background: rgba(74,35,64,0.35); display: flex; align-items: center; justify-content: center; }
+#go-panel[hidden] { display: none; }
+#go-panel .card { position: relative; width: 440px; max-width: 90vw; }
+#go-panel .close { position: absolute; top: 10px; right: 12px; border: none; background: none; font-size: 22px; cursor: pointer; color: #4a2340; }
+#go-panel .place { display: flex; align-items: center; gap: 14px; width: 100%; margin: 7px 0; padding: 10px 14px; border: 3px solid #e7c3d4; border-radius: 16px; background: #fff; cursor: pointer; font-family: inherit; color: #4a2340; text-align: left; }
+#go-panel .place:hover { border-color: #d93a7f; background: #ffe3ef; }
+#go-panel .place.here { border-color: #5fd38a; background: #e8fbf3; }
+#go-panel .place.gold { border-color: #e0a810; background: linear-gradient(90deg, #fff7d6, #fff1a8); }
+#go-panel .place.locked { opacity: 0.6; cursor: default; }
+#go-panel .place .icon { font-size: 34px; }
+#go-panel .place .name { font-weight: bold; font-size: 19px; }
+#go-panel .place small { display: block; font-weight: normal; font-size: 13px; color: #b0607f; }
+body.away #build-button, body.away #remove-button { display: none; }
+
+/* ---------- wardrobe and add-furniture panels ---------- */
+.popup { position: fixed; inset: 0; background: rgba(74,35,64,0.35); display: flex; align-items: center; justify-content: center; }
+.popup[hidden] { display: none; }
+.popup .card.wide { position: relative; width: 640px; max-width: 94vw; max-height: 86vh; overflow-y: auto; }
+.popup .close { position: absolute; top: 10px; right: 12px; border: none; background: none; font-size: 22px; cursor: pointer; color: #4a2340; }
+.popup .tip { font-size: 15px; color: #b0607f; }
+.popup .outfits, .popup .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.popup .outfit, .popup .item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border: 3px solid #e7c3d4; border-radius: 16px; background: #fff; cursor: pointer; font-family: inherit; color: #4a2340; }
+.popup .outfit:hover, .popup .item:hover { border-color: #d93a7f; background: #ffe3ef; }
+.popup .outfit.wearing { border-color: #5fd38a; background: #e8fbf3; }
+.popup .outfit.locked, .popup .item.poor { opacity: 0.6; }
+.popup .dress { position: relative; width: 46px; height: 54px; border: 3px solid; border-radius: 40% 40% 12px 12px / 30% 30% 12px 12px; clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.popup .dress i { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; }
+.popup .name { font-weight: bold; font-size: 14px; text-align: center; }
+.popup .price { font-size: 13px; color: #3cb371; font-weight: bold; }
+.popup .price.poor { color: #e0484f; }
+.popup .item .icon { font-size: 30px; }
+#add-furniture-button { display: none; }
+body.decorate #add-furniture-button { display: inline-flex; }
+body.away.decorate #remove-button { display: inline-flex; }
+
+#wardrobe-panel .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 4px; }
+#wardrobe-panel .tabs button { font: bold 17px inherit; font-family: inherit; padding: 6px 16px; border-radius: 12px; border: 3px solid #e7c3d4; background: #fff; color: #4a2340; cursor: pointer; }
+#wardrobe-panel .tabs button.on { border-color: #d93a7f; background: #ffe3ef; }
+#wardrobe-panel .outfits.cats { display: block; text-align: left; }
+#wardrobe-panel h3 { margin: 10px 0 6px; font-size: 16px; color: #d93a7f; }
+#wardrobe-panel .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#wardrobe-panel .chip { font-family: inherit; font-size: 14px; font-weight: bold; padding: 6px 12px; border-radius: 12px; border: 3px solid #e7c3d4; background: #fff; color: #4a2340; cursor: pointer; }
+#wardrobe-panel .chip.on { border-color: #d93a7f; background: #ffe3ef; box-shadow: 0 0 0 2px #fff inset; }
+#wardrobe-panel .colors .chip.on { border-color: #4a2340; transform: scale(1.15); }
+
+#wardrobe-panel canvas.preview { display: block; width: 220px; height: 220px; margin: 0 auto 6px; border-radius: 50%; background: radial-gradient(#fff, #ffe3ef); border: 3px solid #e7c3d4; }
+#wardrobe-panel .outfits .full { grid-column: 1 / -1; }
+#wardrobe-panel .chip.picker { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+#wardrobe-panel .chip.picker input { width: 34px; height: 26px; border: none; padding: 0; background: none; cursor: pointer; }
+#wardrobe-panel .chip .del { margin-left: 8px; color: #e0484f; }

@@ -1,0 +1,24 @@
+#offline-note {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  display: flex; align-items: center; gap: 8px; width: max-content; max-width: 92vw; box-sizing: border-box;
+  padding: 8px 14px; border: 3px solid #4a2340; border-radius: 18px; background: #fff7ea;
+  font: bold 16px "Trebuchet MS", sans-serif; color: #4a2340;
+}
+#offline-note button {
+  padding: 8px 12px; border: 2px solid #4a2340; border-radius: 12px; background: #ff8fbd;
+  font: inherit; color: #fff; cursor: pointer; white-space: nowrap;
+}
+#offline-note button + button { background: #fff; color: #4a2340; }
+
+/* ---------- phones (only in the published game) ---------- */
+/* let the game have finger drags, instead of the browser scrolling */
+#game canvas { touch-action: none; }
+@media (max-width: 800px), (max-height: 480px) {
+  #hud { top: 8px; left: 8px; right: 8px; gap: 6px; flex-wrap: wrap; }
+  #hud .title { display: none; }
+  .pill { font-size: 16px; padding: 6px 10px; white-space: nowrap; }
+}
+@media (pointer: coarse) {
+  #help { font-size: 0; }
+  #help::after { content: "Tap: walk there · Drag: turn camera · Tap a chair: sit"; font-size: 14px; }
+}

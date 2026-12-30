@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mee's Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- tells the browser where to find three.js (it lives in lib/) -->
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fde4ef">
+  <meta name="apple-mobile-web-app-title" content="Mee's Restaurant">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="icons/192.png">
+  <link rel="apple-touch-icon" href="icons/180.png">
+  <link rel="stylesheet" href="offline.css">
+  <script src="offline.js" defer></script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud">
+    <div class="pill" id="coins"><span class="coin"></span><b id="coin-count">0</b></div>
+    <div class="title"></div>
+    <button class="pill button" id="go-button" title="Go to another place">🚪 Go</button>
+    <button class="pill button" id="wardrobe-button" title="Wardrobe">👗</button>
+    <button class="pill button" id="add-furniture-button" title="Add furniture">➕ Add furniture</button>
+    <button class="pill button" id="remove-button" title="Remove furniture and get the coins back (X)">🗑️ Remove</button>
+    <button class="pill button" id="build-button" title="Build mode (B)">🔨 Build</button>
+    <button class="pill button" id="pause-button" title="Pause (P)">⏸</button>
+  </div>
+  <div id="help">Arrows / W A S D: walk · Click: walk there · Drag: turn camera · Scroll: zoom · Click a chair or F: sit · Space: jump · B: build · X: remove · P: pause</div>
+  <div id="hold-bar" hidden>
+    <span class="what"></span>
+    <button class="turn">↻ Turn (R)</button>
+    <button class="sell">💰 Sell</button>
+    <button class="cancel">✖ Put back (Esc)</button>
+  </div>
+  <div id="build-panel" hidden>
+    <div class="tabs"></div>
+    <div class="shelf"></div>
+    <div class="tip">Pick something, then click the floor to place it · Click furniture to move or sell it · R turns it · Drag to look around</div>
+  </div>
+  <div id="remove-tip" hidden>🗑️ Tap the furniture you want to remove. You get its coins back! <button>Done</button></div>
+  <div id="wardrobe-panel" class="popup" hidden>
+    <div class="card wide">
+      <button class="close" title="Close">✖</button>
+      <h2>👗 Mee's Wardrobe</h2>
+      <div class="tabs"><button data-tab="mee" class="on">👗 Mee</button><button data-tab="cats">🐱 Cats</button></div>
+      <p class="tip">Outfits from Mee's Maze are here too!</p>
+      <canvas class="preview" width="440" height="440"></canvas>
+      <div class="outfits"></div>
+    </div>
+  </div>
+  <div id="furniture-panel" class="popup" hidden>
+    <div class="card wide">
+      <button class="close" title="Close">✖</button>
+      <h2>➕ Add furniture</h2>
+      <p class="tip"></p>
+      <div class="shelf"></div>
+    </div>
+  </div>
+  <div id="go-panel" hidden>
+    <div class="card">
+      <button class="close" title="Close">✖</button>
+      <h2>🚪 Where to?</h2>
+      <div class="places"></div>
+    </div>
+  </div>
+  <div id="paused" hidden>
+    <div class="card">
+      <h2>Paused</h2>
+      <p>Click or press P to keep playing</p>
+    </div>
+  </div>
+  <div id="cant-start" hidden>
+    <div class="card">
+      <h2>Mee's Restaurant couldn't start.</h2>
+      <p>Please try again in an up-to-date browser, like Chrome.</p>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+  <script>
+    setTimeout(function () { if (!window.restaurant) document.getElementById('cant-start').hidden = false; }, 4000);
+  </script>
+</body>
+</html>
